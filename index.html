@@ -1391,6 +1391,10 @@
       renderAll();
 
       if (out.added.scraps.length || out.added.memos.length) {
+        /* 계정으로 옮긴 뒤에는 이 브라우저 사본을 비운다.
+           남겨두면 나중에 지운 스크랩이 다시 살아난다. */
+        writeJSON(K_SCRAP, []);
+        writeJSON(K_MEMO, {});
         toast('이 브라우저에 있던 스크랩·메모를 계정으로 옮겼어요');
       }
     }).catch(function () {
