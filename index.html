@@ -83,15 +83,16 @@
 
   .hero-in{position:relative;max-width:720px;margin:0 auto;padding:0 20px}
 
-  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
 
   .eyebrow{
-    display:inline-flex;align-items:center;gap:7px;
+    display:inline-flex;align-items:center;gap:7px;min-width:0;
     padding:7px 13px 7px 11px;border-radius:999px;
     background:rgba(255,255,255,.72);border:1px solid var(--line);
     color:var(--ink-2);font-size:12px;font-weight:700;letter-spacing:-0.015em;
     box-shadow:0 1px 2px rgba(94,80,58,.04);
   }
+  .eyebrow .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .eyebrow .dot{
     width:7px;height:7px;border-radius:50%;background:var(--sage);
     box-shadow:0 0 0 3px rgba(111,140,116,.16);
@@ -452,7 +453,7 @@
   .sheet-foot{margin:14px 0 0;text-align:center;font-size:11px;line-height:1.6;color:#B4A997}
 
   /* ── 계정 칩 · 인증 UI ─────────────────── */
-  .account{display:flex;align-items:center;gap:6px;min-width:0}
+  .account{display:flex;align-items:center;gap:6px;min-width:0;flex:0 0 auto}
 
   .user-chip{
     display:inline-flex;align-items:center;gap:7px;min-width:0;
@@ -556,14 +557,13 @@
     .sheet-mark{width:44px;height:44px;border-radius:15px}
   }
   @media (max-width:430px){
-    .user-mail{max-width:64px}
+    .user-mail{display:none}
+    .user-chip{padding:4px}
   }
   @media (max-width:370px){
     .login-btn{padding:8px 12px;font-size:12.5px}
     .eyebrow .txt{display:none}
     .seg-btn{padding:8px 12px;font-size:12.5px}
-    .user-mail{display:none}
-    .user-chip{padding:4px}
     .logout-btn{padding:6px 9px;font-size:11px}
   }
   @media (min-width:721px){
