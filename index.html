@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9">
+<meta name="description" content="금융 취준생을 위한 오늘의 금융 이슈 한 줄 요약 — 핀브릿지 FinBrief 프로토타입">
+<title>핀브릿지 · FinBrief — 오늘의 금융 이슈</title>
+<style>
+  :root{
+    --bg:#F4F6F9;
+    --surface:#FFFFFF;
+    --ink:#111827;
+    --ink-2:#404E60;
+    --ink-3:#8A97A8;
+    --line:#E6EAF0;
+    --accent:#1B64DA;
+    --accent-weak:#E9F1FE;
+    --up:#D14343;
+    --radius-card:20px;
+    --shadow:0 1px 2px rgba(17,24,39,.04), 0 10px 30px -18px rgba(17,24,39,.16);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+  .app{max-width:680px;margin:0 auto;padding:0 18px 56px}
+
+  /* ── 헤더 ───────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:680px;margin:0 auto;padding:14px 18px 0}
+
+  .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:11px}
+
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+
+  .mark{
+    flex:0 0 auto;width:36px;height:36px;border-radius:12px;
+    display:grid;place-items:center;color:#fff;
+    background:linear-gradient(140deg,#1B64DA 0%,#3E8BFF 100%);
+    box-shadow:0 4px 12px -4px rgba(27,100,218,.55);
+  }
+  .mark svg{width:19px;height:19px}
+
+  .brand-text{min-width:0}
+  .brand h1{
+    margin:0;display:flex;align-items:baseline;gap:6px;
+    font-size:16.5px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);
+    white-space:nowrap;
+  }
+  .brand h1 .en{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:-0.01em}
+  .brand-sub{margin:2px 0 0;font-size:12px;color:var(--ink-3);font-weight:500;letter-spacing:-0.01em}
+
+  .tabs{display:flex;gap:22px}
+  .tab{
+    position:relative;padding:8px 2px 13px;
+    font-size:14px;font-weight:700;letter-spacing:-0.025em;color:var(--ink-3);
+    transition:color .15s;
+  }
+  .tab:hover{color:#5B6C80}
+  .tab.is-active{color:var(--ink)}
+  .tab.is-active::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;
+    border-radius:3px;background:var(--accent);
+  }
+  .tab .count{
+    display:inline-block;min-width:18px;margin-left:3px;padding:1px 5px;
+    border-radius:999px;background:#EDF1F7;color:#7C8B9E;
+    font-size:11.5px;font-weight:800;letter-spacing:0;vertical-align:1px;
+    transition:background .15s,color .15s;
+  }
+  .tab.is-active .count{background:var(--accent-weak);color:var(--accent)}
+
+  /* ── 지표 스트립 ─────────────────────── */
+  .market{
+    margin-top:16px;background:var(--surface);
+    border:1px solid #EBEFF5;border-radius:18px;
+    box-shadow:0 1px 2px rgba(17,24,39,.03);
+    padding:13px 4px 10px;
+  }
+  .market-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px}
+  .stat + .stat{border-left:1px solid #F0F3F8}
+  .stat-k{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:-0.01em}
+  .stat-v{font-size:17px;font-weight:800;letter-spacing:-0.03em;color:#1A2331;font-variant-numeric:tabular-nums}
+  .stat-v .unit{font-size:12px;font-weight:700;margin-left:1px;color:#5B6C80}
+  .stat-d{font-size:10.5px;font-weight:700;color:var(--up);font-variant-numeric:tabular-nums}
+  .stat-d.flat{color:#8A97A8}
+  .market-note{
+    margin:9px 0 0;text-align:center;
+    font-size:10.5px;color:#A6B2C2;font-weight:500;letter-spacing:-0.01em;
+  }
+
+  /* ── 필터 칩 ─────────────────────────── */
+  .chips{
+    display:flex;gap:8px;margin:18px -2px 14px;padding:2px 2px 4px;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;padding:8px 14px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);
+    color:#54647A;font-size:12.8px;font-weight:700;letter-spacing:-0.02em;
+    transition:background .15s,border-color .15s,color .15s,transform .1s;
+  }
+  .chip:hover{border-color:#CBD6E4;color:#35455A}
+  .chip:active{transform:scale(.97)}
+  .chip.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  /* ── 카드 ───────────────────────────── */
+  .card{
+    background:var(--surface);
+    border:1px solid #EBEFF5;
+    border-radius:var(--radius-card);
+    box-shadow:var(--shadow);
+    padding:17px 18px 6px;
+    margin-bottom:12px;
+    transition:box-shadow .2s,border-color .2s;
+  }
+  .card:hover{box-shadow:0 2px 4px rgba(17,24,39,.05),0 16px 36px -20px rgba(17,24,39,.22)}
+  .card[hidden]{display:none}
+
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;padding-top:2px}
+  .cat{
+    font-size:10.5px;font-weight:800;letter-spacing:-0.01em;
+    padding:4px 8px;border-radius:6px;white-space:nowrap;
+  }
+  .cat.capital{background:#E9F1FE;color:#1B64DA}
+  .cat.policy{background:#EEEBFF;color:#5533D6}
+  .cat.macro{background:#E7F6EF;color:#0B7E5B}
+  .src{
+    font-size:11.5px;font-weight:500;color:#93A0B1;letter-spacing:-0.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+
+  .bm{
+    flex:0 0 auto;width:34px;height:34px;margin:-3px -4px 0 0;
+    border-radius:10px;display:grid;place-items:center;
+    color:#BAC5D3;transition:color .15s,background .15s,transform .12s;
+  }
+  .bm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bm:hover{background:#F2F5F9;color:#7C8B9E}
+  .bm:active{transform:scale(.9)}
+  .bm[aria-pressed="true"]{color:var(--accent)}
+  .bm[aria-pressed="true"] svg{fill:currentColor}
+
+  .card h2{
+    margin:11px 0 10px;
+    font-size:19px;line-height:1.4;font-weight:800;letter-spacing:-0.035em;
+    color:#0F1722;text-wrap:balance;
+  }
+
+  .ctx-label{
+    margin:0 0 6px;font-size:10.5px;font-weight:800;
+    color:#AAB6C6;letter-spacing:0.02em;
+  }
+  .ctx{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .ctx li{
+    position:relative;padding-left:12px;
+    font-size:13.6px;line-height:1.64;color:var(--ink-2);letter-spacing:-0.012em;
+  }
+  .ctx li::before{
+    content:"";position:absolute;left:2px;top:8.5px;
+    width:4px;height:4px;border-radius:50%;background:#C6D2E1;
+  }
+
+  .card-foot{margin-top:13px;border-top:1px solid #F1F4F9;padding:3px 0 2px}
+  .toggle{
+    display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 2px;border-radius:10px;
+    font-size:12.8px;font-weight:800;letter-spacing:-0.025em;color:var(--accent);
+    transition:opacity .15s;
+  }
+  .toggle:hover{opacity:.75}
+  .chev{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s cubic-bezier(.22,.8,.2,1)}
+  .toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+  /* 펼침 패널 — grid 0fr→1fr 로 높이 측정 없이 부드럽게 */
+  .panel{
+    display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .3s cubic-bezier(.22,.8,.2,1),opacity .24s;
+  }
+  .card.open .panel{grid-template-rows:1fr;opacity:1}
+  .panel-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .3s}
+  .card.open .panel-in{visibility:visible}
+
+  .panel-body{
+    display:grid;gap:13px;
+    margin:2px 0 6px;padding:14px 14px 13px;
+    background:#F7F9FC;border:1px solid #EDF1F7;border-radius:14px;
+  }
+  .blk-label{
+    display:flex;align-items:center;gap:5px;margin:0 0 6px;
+    font-size:10.5px;font-weight:800;letter-spacing:0.01em;
+    color:var(--accent);
+  }
+  .blk-label svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  .blk p{margin:0;font-size:13.2px;line-height:1.7;color:#39485A;letter-spacing:-0.012em}
+  .q-text{font-weight:800;color:#16202E}
+  .q-text::before{content:"Q. ";color:var(--accent);font-weight:900}
+  .hint{
+    margin-top:6px !important;
+    font-size:12.4px !important;line-height:1.62 !important;color:#6C7C90 !important;
+  }
+  .hint b{color:#93A0B1;font-weight:800;margin-right:3px}
+
+  .memo{border-top:1px dashed #DFE6F0;padding-top:12px}
+  .memo label{display:block;margin-bottom:7px;font-size:11.5px;font-weight:800;color:#5F7086;letter-spacing:-0.01em}
+  .memo-field{
+    display:flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid #E2E9F2;border-radius:11px;padding:0 11px;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .memo-field:focus-within{border-color:#B9CFF3;box-shadow:0 0 0 3px rgba(27,100,218,.1)}
+  .memo-field input{
+    flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;
+    padding:10px 0;font:inherit;font-size:13.2px;color:#16202E;letter-spacing:-0.012em;
+  }
+  .memo-field input::placeholder{color:#B3BFCE;font-weight:500}
+  .save{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:#0B7E5B;
+    opacity:0;transition:opacity .2s;white-space:nowrap;
+  }
+  .save.on{opacity:1}
+
+  /* ── 빈 상태 ─────────────────────────── */
+  .empty{display:none;padding:54px 22px 60px;text-align:center}
+  .empty.show{display:block}
+  .empty .ico{
+    width:54px;height:54px;margin:0 auto 15px;border-radius:17px;
+    display:grid;place-items:center;
+    background:var(--surface);border:1px solid #EBEFF5;box-shadow:0 1px 2px rgba(17,24,39,.04);
+    color:#C0CBDA;
+  }
+  .empty .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .empty h3{margin:0 0 6px;font-size:14.5px;font-weight:800;color:#4A5A6E;letter-spacing:-0.02em}
+  .empty p{margin:0;font-size:12.8px;line-height:1.65;color:#93A0B1}
+
+  /* ── 푸터 · 토스트 ───────────────────── */
+  .foot{margin-top:22px;text-align:center;font-size:11.5px;line-height:1.75;color:#A6B2C2;letter-spacing:-0.01em}
+  .foot strong{color:#7C8B9E;font-weight:800}
+  .foot .rule{display:block;width:22px;height:2px;margin:0 auto 14px;border-radius:2px;background:#DDE3EC}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;z-index:50;
+    transform:translate(-50%,12px);
+    padding:11px 16px;border-radius:12px;
+    background:#111827;color:#fff;font-size:12.6px;font-weight:700;letter-spacing:-0.015em;
+    box-shadow:0 10px 30px -8px rgba(17,24,39,.5);
+    opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 반응형 ─────────────────────────── */
+  @media (max-width:480px){
+    .app{padding:0 15px 48px}
+    .topbar-in{padding:12px 15px 0}
+    .card{padding:16px 16px 5px;border-radius:18px}
+    .card h2{font-size:17.5px;line-height:1.42}
+    .ctx li{font-size:13.2px}
+    .stat-v{font-size:16px}
+  }
+  @media (max-width:360px){
+    .brand h1 .en{display:none}
+    .tabs{gap:16px}
+  }
+  @media (min-width:681px){
+    .card h2{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15.6l4.6-4.6 3.4 3.4L20 7"/>
+            <path d="M20 11.4V7h-4.4"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>핀브릿지 <span class="en">· FinBrief</span></h1>
+          <p class="brand-sub">2026.12.01 (화) · 오늘의 금융 이슈 4건</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="보기 선택">
+      <button class="tab is-active" role="tab" aria-selected="true" data-tab="today" id="tab-today" aria-controls="issueList">오늘의 이슈</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="scrap" id="tab-scrap" aria-controls="issueList">내 스크랩함 <span class="count" id="scrapCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="app">
+  <main>
+    <section class="market" aria-label="주요 지표">
+      <div class="market-grid">
+        <div class="stat">
+          <span class="stat-k">기준금리</span>
+          <span class="stat-v">3.25<span class="unit">%</span></span>
+          <span class="stat-d">▲ 0.25%p</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">국고채 3년</span>
+          <span class="stat-v">3.622<span class="unit">%</span></span>
+          <span class="stat-d">▲ 3.9bp</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">국고채 10년</span>
+          <span class="stat-v">3.790<span class="unit">%</span></span>
+          <span class="stat-d">▲ 2.9bp</span>
+        </div>
+      </div>
+      <p class="market-note">2026.11.26 종가 · 한국은행 · 서울 채권시장</p>
+    </section>
+
+    <div class="chips" role="group" aria-label="카테고리 필터">
+      <button class="chip is-active" data-cat="all" aria-pressed="true">전체</button>
+      <button class="chip" data-cat="capital" aria-pressed="false">자본시장·STO</button>
+      <button class="chip" data-cat="policy" aria-pressed="false">금융정책·규제</button>
+      <button class="chip" data-cat="macro" aria-pressed="false">거시·금리</button>
+    </div>
+
+    <div id="issueList">
+
+      <!-- ① 결제주기 단축 -->
+      <article class="card" data-id="issue-1" data-cat="capital">
+        <div class="card-top">
+          <div class="badges">
+            <span class="cat capital">자본시장·STO</span>
+            <span class="src">금융위 · 예탁결제원 · 11.02</span>
+          </div>
+          <button class="bm" type="button" aria-pressed="false" aria-label="이슈 스크랩하기" data-bm>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.8A1.3 1.3 0 0 1 7.8 3.5h8.4a1.3 1.3 0 0 1 1.3 1.3v15.4l-5.5-3.9-5.5 3.9z"/></svg>
+          </button>
+        </div>
+        <h2>주식 결제, 2028년부터 하루 빨라진다</h2>
+        <p class="ctx-label">핵심 맥락</p>
+        <ul class="ctx">
+          <li>11월 2일 거래소·예탁결제원 등이 50년 만의 결제체계 개편안을 냈다. 이틀 뒤 받던 매도대금을 다음 날(T+1) 받게 된다.</li>
+          <li>2027년 10월 인프라 개편 → 2028년 1분기 금융사 준비 → 최소 6개월 통합테스트. 2028년 중 전환이 목표이고 최종 시점은 미정이다.</li>
+        </ul>
+        <div class="card-foot">
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-1" data-toggle>
+            <span data-toggle-text>면접 코멘트 보기</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="panel" id="panel-1">
+          <div class="panel-in">
+            <div class="panel-body">
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  면접 1분 답변 포인트
+                </p>
+                <p>결제주기 단축의 핵심은 결제 리스크 노출 기간과 증거금 부담을 줄이고, 투자자 자금 회전을 높이는 데 있습니다. 다만 이틀에 걸쳐 처리하던 10단계 이상의 결제업무를 하루로 압축해야 해서, 국내외 600여 개 기관이 야간 업무와 전산을 함께 바꿔야 합니다. 외국인은 시차와 새벽 시간대 환전 부담이 커지기 때문에, 당국이 “속도보다 준비도”를 강조한 것도 이 때문입니다.</p>
+              </div>
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  예상 꼬리질문
+                </p>
+                <p class="q-text">T+1로 바뀌면 개인투자자에게 생기는 위험은 무엇인가요?</p>
+                <p class="hint"><b>답변 힌트</b>매수 대금 납부와 반대매매 시점이 하루 앞당겨지고, 착오매매를 정정할 시간도 함께 줄어든다는 점을 짚으면 좋습니다.</p>
+              </div>
+              <div class="memo">
+                <label for="memo-1">내 한 줄 생각</label>
+                <div class="memo-field">
+                  <input id="memo-1" type="text" maxlength="80" autocomplete="off" placeholder="예) 예탁결제원 인프라 개편이 곧 사업 기회" data-memo>
+                  <span class="save" data-save>저장됨</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② 망분리 규제 -->
+      <article class="card" data-id="issue-2" data-cat="policy">
+        <div class="card-top">
+          <div class="badges">
+            <span class="cat policy">금융정책·규제</span>
+            <span class="src">금융위 · 금감원 · 11.05</span>
+          </div>
+          <button class="bm" type="button" aria-pressed="false" aria-label="이슈 스크랩하기" data-bm>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.8A1.3 1.3 0 0 1 7.8 3.5h8.4a1.3 1.3 0 0 1 1.3 1.3v15.4l-5.5-3.9-5.5 3.9z"/></svg>
+          </button>
+        </div>
+        <h2>금융권 망분리, ‘전면 해제’ 논의 시작됐다</h2>
+        <p class="ctx-label">핵심 맥락</p>
+        <ul class="ctx">
+          <li>금융위가 11월 5일 ‘망분리 규제 전면해제 TF’를 이달 가동하기로 했다. 내년 1분기까지 해제 기준과 대체 보안수단을 마련하는 게 목표다.</li>
+          <li>금융권 AI 서비스는 814개(118개사, 3월 기준)로 1년 새 24% 늘었다. 업권별 증가율은 카드사가 39%로 가장 높다.</li>
+        </ul>
+        <div class="card-foot">
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-2" data-toggle>
+            <span data-toggle-text>면접 코멘트 보기</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="panel" id="panel-2">
+          <div class="panel-in">
+            <div class="panel-body">
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  면접 1분 답변 포인트
+                </p>
+                <p>망분리 해제는 보안을 줄이는 게 아니라 보안 방식의 전환입니다. 내부망을 신뢰하던 경계 중심 통제에서 ‘항상 검증한다’는 제로트러스트로 옮기고, AI·보안 역량이 검증된 회사부터 단계적으로 풀겠다는 것입니다. 다만 1차 테스트 참여사로 알려진 은행에서 고객정보 유출 사고가 있었던 만큼, 해제 기준과 사후 책임 체계가 제도 안착의 관건입니다.</p>
+              </div>
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  예상 꼬리질문
+                </p>
+                <p class="q-text">망분리를 풀어도 보안이 유지된다는 근거는 무엇인가요?</p>
+                <p class="hint"><b>답변 힌트</b>외부접점·인증·접근통제 같은 대체통제와, CEO·이사회·CISO가 지는 내부통제 책임을 함께 말하면 설득력이 생깁니다.</p>
+              </div>
+              <div class="memo">
+                <label for="memo-2">내 한 줄 생각</label>
+                <div class="memo-field">
+                  <input id="memo-2" type="text" maxlength="80" autocomplete="off" placeholder="예) 규제 완화는 결국 금융사 보안 투자 경쟁" data-memo>
+                  <span class="save" data-save>저장됨</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ③ 토큰증권 -->
+      <article class="card" data-id="issue-3" data-cat="capital">
+        <div class="card-top">
+          <div class="badges">
+            <span class="cat capital">자본시장·STO</span>
+            <span class="src">금융위 · 연합뉴스 · 11.29</span>
+          </div>
+          <button class="bm" type="button" aria-pressed="false" aria-label="이슈 스크랩하기" data-bm>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.8A1.3 1.3 0 0 1 7.8 3.5h8.4a1.3 1.3 0 0 1 1.3 1.3v15.4l-5.5-3.9-5.5 3.9z"/></svg>
+          </button>
+        </div>
+        <h2>토큰증권 2월 4일 시행, 증권사는 ‘채권’부터</h2>
+        <p class="ctx-label">핵심 맥락</p>
+        <ul class="ctx">
+          <li>전자증권법·자본시장법 개정안이 2027년 2월 4일 시행된다. 기관용 사모 MMF·사모사채, 비상장주식부터 토큰화가 허용된다.</li>
+          <li>미래에셋증권은 시행일에 맞춰 사모회사채 토큰 발행을 추진한다. 10대 증권사 중 상용화 단계는 아직 1곳뿐이다.</li>
+        </ul>
+        <div class="card-foot">
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-3" data-toggle>
+            <span data-toggle-text>면접 코멘트 보기</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="panel" id="panel-3">
+          <div class="panel-in">
+            <div class="panel-body">
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  면접 1분 답변 포인트
+                </p>
+                <p>토큰증권은 증권의 법적 성격은 그대로 두고, 권리를 기록·관리하는 방식을 분산원장으로 바꾸는 것입니다. 제도화의 의미는 발행·유통·계좌관리라는 새 수익원이 열린다는 데 있고, 초기 승부처는 블록체인 기술보다 우량 기초자산 확보와 유통 유동성입니다. 온체인 결제 일정이 아직 없어 ‘반쪽 출발’이라는 우려도 함께 봐야 합니다.</p>
+              </div>
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  예상 꼬리질문
+                </p>
+                <p class="q-text">토큰증권과 조각투자는 어떻게 다른가요?</p>
+                <p class="hint"><b>답변 힌트</b>조각투자는 실물자산을 쪼개 파는 한 갈래이고, 토큰증권은 주식·채권·펀드까지 포함해 분산원장에 기록하는 상위 개념이라고 정리하면 좋습니다.</p>
+              </div>
+              <div class="memo">
+                <label for="memo-3">내 한 줄 생각</label>
+                <div class="memo-field">
+                  <input id="memo-3" type="text" maxlength="80" autocomplete="off" placeholder="예) 초기엔 발행 인프라, 이후엔 유통에서 승부" data-memo>
+                  <span class="save" data-save>저장됨</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ④ 기준금리 -->
+      <article class="card" data-id="issue-4" data-cat="macro">
+        <div class="card-top">
+          <div class="badges">
+            <span class="cat macro">거시·금리</span>
+            <span class="src">한국은행 · 11.26</span>
+          </div>
+          <button class="bm" type="button" aria-pressed="false" aria-label="이슈 스크랩하기" data-bm>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.8A1.3 1.3 0 0 1 7.8 3.5h8.4a1.3 1.3 0 0 1 1.3 1.3v15.4l-5.5-3.9-5.5 3.9z"/></svg>
+          </button>
+        </div>
+        <h2>기준금리 3.25% 인상, 채권시장은 ‘매파’에 반응</h2>
+        <p class="ctx-label">핵심 맥락</p>
+        <ul class="ctx">
+          <li>11월 26일 금통위가 기준금리를 3.00%에서 3.25%로 올렸다. 내년 성장률 전망은 2.9%→4.1%로 뛰었고, 점도표는 추가 인상을 시사했다.</li>
+          <li>국고채 3년 3.622%, 10년 3.790%로 마감. 3~10년 금리차가 16.8bp로 2025년 3월 이후 가장 좁아졌다.</li>
+        </ul>
+        <div class="card-foot">
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-4" data-toggle>
+            <span data-toggle-text>면접 코멘트 보기</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="panel" id="panel-4">
+          <div class="panel-in">
+            <div class="panel-body">
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  면접 1분 답변 포인트
+                </p>
+                <p>이번 인상은 경기 둔화가 아니라 성장과 물가가 예상보다 강해진 데 따른 것입니다(찬성 5·동결 2). 성장률 전망과 점도표를 함께 올린 것은 인상 사이클 종료가 아니라 ‘속도 조절’이라는 신호로 읽힙니다. 채권은 약세, 주식은 할인율 부담과 AI 투자 우려가 겹쳐 조정을 받았고, 커브 플래트닝은 긴축 장기화 우려가 단기물에 먼저 반영된 결과로 볼 수 있습니다.</p>
+              </div>
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  예상 꼬리질문
+                </p>
+                <p class="q-text">금리 인상이 증권사 실적에는 어떻게 작용하나요?</p>
+                <p class="hint"><b>답변 힌트</b>보유 채권 평가손익, 거래대금, 예탁금 이자비용처럼 채널을 나눠서 말하면 답이 구체적으로 들립니다.</p>
+              </div>
+              <div class="memo">
+                <label for="memo-4">내 한 줄 생각</label>
+                <div class="memo-field">
+                  <input id="memo-4" type="text" maxlength="80" autocomplete="off" placeholder="예) 커브 플래트닝이면 단기물 매력은 줄어드는 중" data-memo>
+                  <span class="save" data-save>저장됨</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /#issueList -->
+
+    <div class="empty" id="emptyState">
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6.5 4.8A1.3 1.3 0 0 1 7.8 3.5h8.4a1.3 1.3 0 0 1 1.3 1.3v15.4l-5.5-3.9-5.5 3.9z"/></svg>
+      </div>
+      <h3 id="emptyTitle">아직 스크랩한 이슈가 없어요</h3>
+      <p id="emptyBody">카드 오른쪽 북마크를 눌러 담아두면<br>여기에서 한 번에 다시 볼 수 있어요.</p>
+    </div>
+
+    <p class="foot">
+      <span class="rule"></span>
+      <strong>핀브릿지 · FinBrief</strong> — 취준생을 위한 하루 5분 금융 브리핑 (프로토타입)<br>
+      수록 내용은 2026.11.02~11.29 보도자료·기사 기준이며, 투자 권유가 아닙니다.<br>
+      스크랩과 메모는 이 브라우저에만 저장됩니다.
+    </p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var K_SCRAP = 'finbrief.scraps.v1';
+  var K_MEMO  = 'finbrief.memo.v1';
+
+  function load(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+
+  var scraps = load(K_SCRAP, []);
+  if (!Array.isArray(scraps)) scraps = [];
+  var memos = load(K_MEMO, {});
+  if (!memos || typeof memos !== 'object' || Array.isArray(memos)) memos = {};
+  var scrapSet = new Set(scraps);
+
+  var state = { tab: 'today', cat: 'all' };
+
+  var cards      = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var tabs       = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var chips      = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var scrapCount = document.getElementById('scrapCount');
+  var emptyBox   = document.getElementById('emptyState');
+  var emptyTitle = document.getElementById('emptyTitle');
+  var emptyBody  = document.getElementById('emptyBody');
+  var toastEl    = document.getElementById('toast');
+
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 1700);
+  }
+
+  /* ── 카드 상태 반영 ───────────────────── */
+  function syncCard(card) {
+    var id  = card.dataset.id;
+    var btn = card.querySelector('[data-bm]');
+    var on  = scrapSet.has(id);
+
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', (on ? '스크랩 취소하기: ' : '이슈 스크랩하기: ') + card.querySelector('h2').textContent.trim());
+
+    var input = card.querySelector('[data-memo]');
+    if (input && document.activeElement !== input) {
+      input.value = memos[id] || '';
+    }
+  }
+
+  /* ── 필터 적용 ────────────────────────── */
+  function applyFilter() {
+    var visible = 0;
+
+    cards.forEach(function (card) {
+      var id = card.dataset.id;
+      var inTab = state.tab === 'today' || scrapSet.has(id);
+      var inCat = state.cat === 'all' || card.dataset.cat === state.cat;
+      var show  = inTab && inCat;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    scrapCount.textContent = String(scrapSet.size);
+
+    if (visible === 0 && emptyBox) {
+      if (state.tab === 'scrap' && scrapSet.size === 0) {
+        emptyTitle.textContent = '아직 스크랩한 이슈가 없어요';
+        emptyBody.innerHTML = '카드 오른쪽 북마크를 눌러 담아두면<br>여기에서 한 번에 다시 볼 수 있어요.';
+      } else {
+        emptyTitle.textContent = '이 카테고리에 담긴 이슈가 없어요';
+        emptyBody.innerHTML = '왼쪽에서 다른 카테고리를 골라보세요.';
+      }
+      emptyBox.classList.add('show');
+    } else if (emptyBox) {
+      emptyBox.classList.remove('show');
+    }
+  }
+
+  /* ── 탭 ──────────────────────────────── */
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (state.tab === btn.dataset.tab) return;
+      state.tab = btn.dataset.tab;
+      tabs.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      applyFilter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* ── 카테고리 칩 ──────────────────────── */
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      if (state.cat === chip.dataset.cat) return;
+      state.cat = chip.dataset.cat;
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  /* ── 카드별 인터랙션 ──────────────────── */
+  cards.forEach(function (card) {
+    var id     = card.dataset.id;
+    var bm     = card.querySelector('[data-bm]');
+    var toggle = card.querySelector('[data-toggle]');
+    var label  = card.querySelector('[data-toggle-text]');
+    var input  = card.querySelector('[data-memo]');
+    var saveEl = card.querySelector('[data-save]');
+    var memoIdle = null;
+    var saveIdle = null;
+
+    /* 스크랩 토글 */
+    bm.addEventListener('click', function () {
+      if (scrapSet.has(id)) {
+        scrapSet.delete(id);
+        toast('스크랩에서 뺐어요');
+      } else {
+        scrapSet.add(id);
+        toast('스크랩함에 담았어요');
+      }
+      save(K_SCRAP, Array.from(scrapSet));
+      syncCard(card);
+      applyFilter();
+    });
+
+    /* 면접 코멘트 펼치기 */
+    toggle.addEventListener('click', function () {
+      var open = !card.classList.contains('open');
+      card.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      label.textContent = open ? '면접 코멘트 접기' : '면접 코멘트 보기';
+    });
+
+    /* 메모 자동 저장 */
+    input.addEventListener('input', function () {
+      window.clearTimeout(memoIdle);
+      memoIdle = window.setTimeout(function () {
+        var value = input.value.trim();
+        if (value) memos[id] = input.value;
+        else delete memos[id];
+
+        var ok = save(K_MEMO, memos);
+        if (saveEl) {
+          saveEl.textContent = ok ? '저장됨' : '저장 실패';
+          saveEl.classList.add('on');
+          window.clearTimeout(saveIdle);
+          saveIdle = window.setTimeout(function () { saveEl.classList.remove('on'); }, 1400);
+        }
+      }, 320);
+    });
+  });
+
+  /* ── 초기 렌더 ────────────────────────── */
+  cards.forEach(syncCard);
+  applyFilter();
+})();
+</script>
+</body>
+</html>
