@@ -1478,6 +1478,9 @@
     var isListTab = tab === 'today' || tab === 'pocket';
     if (catChips) catChips.hidden = !isListTab;
     if (tagBar)   tagBar.hidden   = !isListTab;
+    if (panelToday && isListTab) {
+      panelToday.setAttribute('aria-labelledby', tab === 'pocket' ? 'tab-pocket' : 'tab-today');
+    }
   }
 
   function selectTab(next) {
