@@ -1014,6 +1014,9 @@
     Object.keys(m).forEach(function (k) { if (typeof m[k] === 'string') out[k] = m[k]; });
     return out;
   }
+  function persistLocal() {
+    return writeJSON(K_SCRAP, Array.from(scrapSet)) && writeJSON(K_MEMO, memos);
+  }
 
   /* ── 상태 ─────────────────────────────── */
   var scrapSet = new Set(readGuestScraps());
