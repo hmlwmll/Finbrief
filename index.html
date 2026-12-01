@@ -10,6 +10,14 @@
 <meta name="description" content="머니포켓 · moneypocket — 오늘의 금융시장 동향을 5분 안에, 주머니에 쏙. 금융을 공부하는 사람과 금융권 취업을 준비하는 사람을 위한 브리핑.">
 <title>머니포켓 · moneypocket — 오늘의 금융시장 동향</title>
 <style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
+
+  @font-face{
+    font-family:"Cafe24 Ssurround";
+    src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff") format("woff");
+    font-weight:400 800;font-style:normal;font-display:swap;
+  }
+
   :root{
     --bg:#F8F4EB;
     --bg-2:#F2EBDD;
@@ -30,10 +38,12 @@
     --sand-ink:#8A6A44;
     --sand-weak:#F7EDDD;
     --up:#BF5B42;
+    --down:#3E6EA8;
     --radius-card:24px;
     --shadow:0 1px 2px rgba(94,80,58,.04), 0 14px 34px -24px rgba(94,80,58,.42);
     --shadow-lift:0 2px 5px rgba(94,80,58,.06), 0 22px 40px -26px rgba(94,80,58,.55);
-    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-round:"Cafe24 Ssurround","Cafe24Ssurround","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   }
 
   *,*::before,*::after{box-sizing:border-box}
@@ -127,10 +137,11 @@
 
   .hero h1{
     margin:0;
-    font-size:clamp(36px,10vw,50px);
-    line-height:1.06;
-    font-weight:800;
-    letter-spacing:-0.055em;
+    font-family:var(--font-round);
+    font-size:clamp(34px,9.4vw,47px);
+    line-height:1.12;
+    font-weight:400;
+    letter-spacing:-0.02em;
     color:#332F27;
   }
 
@@ -142,7 +153,6 @@
     font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:lowercase;
     color:#A2988A;
   }
-
   .hero-sub{
     margin:15px 0 0;
     font-size:15px;font-weight:600;letter-spacing:-0.025em;
@@ -165,13 +175,16 @@
   .market-title svg{width:14px;height:14px;fill:none;stroke:var(--sage);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .market-asis{font-size:11px;font-weight:600;color:#A79C8D;letter-spacing:-0.01em}
 
-  .market-grid{display:grid;grid-template-columns:repeat(3,1fr);padding-top:12px}
-  .stat{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px;text-align:center}
-  .stat + .stat{border-left:1px solid var(--line-2)}
-  .stat-k{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:-0.015em}
-  .stat-v{font-size:20px;font-weight:800;letter-spacing:-0.045em;color:#2F2B24;font-variant-numeric:tabular-nums}
-  .stat-v .unit{font-size:12px;font-weight:800;margin-left:1px;color:#7A7367}
-  .stat-d{font-size:10.5px;font-weight:800;color:var(--up);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+  .market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:12px;background:var(--line-2);border-radius:14px;overflow:hidden}
+  .stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 4px 10px;text-align:center;background:var(--surface)}
+  .stat-k{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-0.02em}
+  .stat-v{font-size:clamp(15px,4.6vw,19px);font-weight:800;letter-spacing:-0.04em;color:#2F2B24;font-variant-numeric:tabular-nums;line-height:1.25}
+  .stat-v .unit{font-size:11.5px;font-weight:800;margin-left:1px;color:#7A7367}
+  .stat-d{font-size:10.5px;font-weight:800;color:var(--up);font-variant-numeric:tabular-nums;letter-spacing:-0.01em;white-space:nowrap}
+  .stat-d.dn{color:var(--down)}
+  .stat-d .sub{color:#A2988A;font-weight:700}
+  .market-src{margin:11px 1px 0;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.62;color:#A79C8D;letter-spacing:-0.01em}
+  .market-src b{color:#8B8275;font-weight:800}
 
   /* ── 툴바: 탭 + 필터 ───────────────────── */
   .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 16px}
@@ -524,6 +537,103 @@
     background:#F1EADD;color:#9A8E7C;font-size:10px;font-weight:800;letter-spacing:0;
   }
 
+  /* ── 키워드 태그 · 한 줄 요약 · 원문 링크 · 용어 · 퀴즈 ── */
+  .tagbar{display:flex;align-items:center;gap:8px;margin:-2px 0 16px;min-width:0}
+  .tagbar-k{flex:0 0 auto;font-family:var(--font-round);font-size:11.5px;color:#A2988A;letter-spacing:-0.01em}
+  .tagbar-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0;min-width:0}
+  .tagbar-list::-webkit-scrollbar{display:none}
+  .tagchip{
+    flex:0 0 auto;padding:6px 11px;border-radius:999px;
+    background:#FCF8F1;border:1px solid var(--line);
+    color:#7C7365;font-size:11.8px;font-weight:800;letter-spacing:-0.02em;
+    transition:background .15s,border-color .15s,color .15s,transform .1s;
+  }
+  .tagchip:hover{border-color:#DCCFB8;color:#5F594E}
+  .tagchip:active{transform:scale(.97)}
+  .tagchip.is-active{background:var(--blue-weak);border-color:var(--blue-line);color:var(--blue-deep)}
+
+  .say{
+    margin:0 0 14px;padding:12px 14px;border-radius:16px;
+    background:linear-gradient(180deg,#FBF7EF,#FAF4E9);border:1px solid #F1E6D3;
+    font-size:13.8px;line-height:1.7;color:#4E483E;letter-spacing:-0.015em;
+  }
+  .say .let{
+    display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;
+    background:#fff;border:1px solid #EFE2CB;
+    font-family:var(--font-round);font-size:10.5px;color:#8A6A44;
+    vertical-align:1px;
+  }
+  .say b{font-weight:800;color:#2F2B24}
+
+  .card-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    padding:4px 9px;border-radius:999px;
+    background:#F2F6FB;border:1px solid #E3EAF4;
+    color:#5F7796;font-size:11.3px;font-weight:800;letter-spacing:-0.015em;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .tag:hover{background:#E8F0FA;border-color:#CFDDEF;color:var(--blue-deep)}
+  .tag.is-active{background:#DCE8F7;border-color:#BED2EC;color:var(--blue-deep)}
+
+  .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0 1px}
+  .src-link{
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    padding:6px 11px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);
+    color:#5A6F8C;font-size:11.3px;font-weight:800;letter-spacing:-0.015em;text-decoration:none;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .src-link:hover{background:#F7FAFE;border-color:#CADAEC;color:var(--blue-deep)}
+  .src-link svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  .sec-head{display:flex;align-items:center;gap:8px;margin:30px 2px 12px}
+  .sec-head h3{margin:0;font-family:var(--font-round);font-size:16.5px;font-weight:400;color:#3B372F;letter-spacing:-0.02em}
+  .sec-head .line{flex:1 1 auto;height:1px;background:var(--line)}
+
+  .word{
+    padding:20px 20px 18px;border-radius:24px;
+    background:linear-gradient(160deg,#F4F8F1 0%,#EDF3E8 100%);
+    border:1px solid #DDE7D6;box-shadow:var(--shadow);
+  }
+  .word-kicker{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-round);font-size:11.5px;color:var(--sage-deep)}
+  .word-kicker svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .word h4{margin:9px 0 3px;font-family:var(--font-round);font-size:23px;font-weight:400;color:#38452F;letter-spacing:-0.01em}
+  .word .en{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#93A78C}
+  .word p{margin:12px 0 0;font-size:13.6px;line-height:1.76;color:#44523E;letter-spacing:-0.015em}
+  .word p b{font-weight:800;color:#2F3B2A}
+  .word .ex{
+    margin-top:13px;padding:12px 14px;border-radius:15px;
+    background:rgba(255,255,255,.78);border:1px dashed #D2DFC9;
+    font-size:12.8px;line-height:1.7;color:#4C5A47;letter-spacing:-0.015em;
+  }
+  .word .ex b{display:block;margin-bottom:3px;font-family:var(--font-round);font-size:11px;color:var(--sage-deep);font-weight:400}
+
+  .quiz{padding:20px 20px 14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .quiz-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .quiz-head h4{margin:0;font-family:var(--font-round);font-size:17.5px;font-weight:400;color:#2F2B24;letter-spacing:-0.02em}
+  .quiz-head span{font-size:11.5px;font-weight:800;color:#B0A594}
+  .quiz-q{padding:15px 0 2px;border-top:1px dashed var(--line)}
+  .quiz-q:first-of-type{border-top:0;padding-top:13px}
+  .quiz-q p{margin:0;font-size:13.8px;line-height:1.66;font-weight:700;color:#39342C;letter-spacing:-0.02em}
+  .quiz-q p .num{color:var(--blue);font-weight:900;margin-right:5px}
+  .ox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 0}
+  .ox-btn{
+    padding:11px;border-radius:14px;
+    background:#FFFDF8;border:1px solid #E8DDCB;
+    font-family:var(--font-round);font-size:15.5px;color:#4A443A;
+    transition:background .15s,border-color .15s,transform .1s;
+  }
+  .ox-btn:hover{border-color:#D6C7AF}
+  .ox-btn:active{transform:scale(.98)}
+  .ox-btn[data-state="right"]{background:var(--sage-weak);border-color:#CFE0C7;color:var(--sage-deep)}
+  .ox-btn[data-state="wrong"]{background:#FBEFEA;border-color:#F0D5CA;color:#A84E36}
+  .ox-btn[disabled]{cursor:default}
+  .fb{display:none;margin:11px 0 2px;padding:12px 14px;border-radius:15px;font-size:12.8px;line-height:1.72;letter-spacing:-0.015em}
+  .fb.show{display:block}
+  .fb.ok{background:var(--sage-weak);border:1px solid #D4E3CE;color:#3F5138}
+  .fb.no{background:#FBEFEA;border:1px solid #F1D9CE;color:#7C4231}
+  .fb b{display:block;margin-bottom:3px;font-weight:800}
+
   /* ── 반응형 ───────────────────────────── */
   @media (max-width:600px){
     .toolbar{gap:10px}
@@ -551,6 +661,12 @@
     .card{padding:17px 16px 6px;border-radius:22px}
     .card h2{font-size:17.5px;line-height:1.44}
     .ctx li{font-size:13.4px}
+    .say{font-size:13.2px;padding:11px 12px}
+    .word{padding:18px 16px 16px}
+    .word h4{font-size:21px}
+    .word p{font-size:13.2px}
+    .quiz{padding:18px 16px 12px}
+    .sec-head h3{font-size:15.5px}
     .sheet{padding:24px 20px 20px;border-radius:26px}
     .modal{padding:0;place-items:end}
     .sheet{max-width:none;border-radius:26px 26px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom));max-height:92vh}
@@ -579,7 +695,7 @@
 <header class="hero">
   <div class="hero-in">
     <div class="hero-top">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="txt">2026.12.01 화요일 · 오늘의 이슈 4건</span></span>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="txt">2026.12.01 화요일 · 오늘의 이슈 5건</span></span>
       <div class="account">
         <button class="login-btn" type="button" id="loginBtn" aria-haspopup="dialog" aria-controls="loginModal">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z"/><path d="M5.4 19.6c.7-3 3.3-4.6 6.6-4.6s5.9 1.6 6.6 4.6"/></svg>
@@ -628,25 +744,43 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.4l5-5 3.4 3.4L20 7"/><path d="M20 11.2V7h-4.2"/></svg>
           오늘의 금융 지표
         </span>
-        <span class="market-asis">2026.11.26 종가</span>
+        <span class="market-asis">2026.12.01 장 마감</span>
       </div>
       <div class="market-grid">
         <div class="stat">
+          <span class="stat-k">코스피</span>
+          <span class="stat-v">5,284.58</span>
+          <span class="stat-d">▲ 63.41 <span class="sub">+1.21%</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">코스닥</span>
+          <span class="stat-v">731.72</span>
+          <span class="stat-d dn">▼ 4.83 <span class="sub">-0.66%</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">원/달러</span>
+          <span class="stat-v">1,326.10<span class="unit">원</span></span>
+          <span class="stat-d">▲ 1.30 <span class="sub">원</span></span>
+        </div>
+        <div class="stat">
           <span class="stat-k">기준금리</span>
           <span class="stat-v">3.25<span class="unit">%</span></span>
-          <span class="stat-d">▲ 0.25%p</span>
+          <span class="stat-d">▲ 0.25%p <span class="sub">11.26</span></span>
         </div>
         <div class="stat">
           <span class="stat-k">국고채 3년</span>
-          <span class="stat-v">3.622<span class="unit">%</span></span>
-          <span class="stat-d">▲ 3.9bp</span>
+          <span class="stat-v">3.693<span class="unit">%</span></span>
+          <span class="stat-d">▲ 1.9bp</span>
         </div>
         <div class="stat">
           <span class="stat-k">국고채 10년</span>
-          <span class="stat-v">3.790<span class="unit">%</span></span>
-          <span class="stat-d">▲ 2.9bp</span>
+          <span class="stat-v">3.860<span class="unit">%</span></span>
+          <span class="stat-d">▲ 1.9bp</span>
         </div>
       </div>
+      <p class="market-src">
+        <b>기준</b> 2026.12.01 15:30 장 마감(원/달러는 주간거래 종가) · <b>출처</b> 코스피·코스닥 한국거래소 / 원·달러 서울외환시장(서울외국환중개) / 국고채 금리 금융투자협회 최종호가수익률 / 기준금리 한국은행(2026.11.26 결정)
+      </p>
     </section>
 
     <div class="toolbar">
@@ -657,32 +791,56 @@
 
       <div class="chips" role="group" aria-label="카테고리 필터">
         <button class="chip is-active" data-cat="all" aria-pressed="true">전체</button>
-        <button class="chip" data-cat="capital" aria-pressed="false">자본시장·STO</button>
+        <button class="chip" data-cat="capital" aria-pressed="false">자본시장</button>
         <button class="chip" data-cat="policy" aria-pressed="false">금융정책·규제</button>
-        <button class="chip" data-cat="macro" aria-pressed="false">거시·금리</button>
+        <button class="chip" data-cat="macro" aria-pressed="false">거시·무역</button>
+      </div>
+    </div>
+    <div class="tagbar" role="group" aria-label="키워드 필터">
+      <span class="tagbar-k">키워드</span>
+      <div class="tagbar-list">
+        <button class="tagchip is-active" type="button" data-tag-filter="all" aria-pressed="true">전체</button>
+        <button class="tagchip" type="button" data-tag-filter="코스피" aria-pressed="false">#코스피</button>
+        <button class="tagchip" type="button" data-tag-filter="반도체" aria-pressed="false">#반도체</button>
+        <button class="tagchip" type="button" data-tag-filter="수출" aria-pressed="false">#수출</button>
+        <button class="tagchip" type="button" data-tag-filter="AI" aria-pressed="false">#AI</button>
+        <button class="tagchip" type="button" data-tag-filter="망분리" aria-pressed="false">#망분리</button>
+        <button class="tagchip" type="button" data-tag-filter="가상자산" aria-pressed="false">#가상자산</button>
+        <button class="tagchip" type="button" data-tag-filter="합병" aria-pressed="false">#합병</button>
+        <button class="tagchip" type="button" data-tag-filter="금융정책" aria-pressed="false">#금융정책</button>
       </div>
     </div>
 
     <div id="issueList">
 
-      <!-- ① 결제주기 단축 -->
-      <article class="card" data-id="issue-1" data-cat="capital">
+      <!-- ① AI·금융 AX -->
+      <article class="card" data-id="issue-1" data-cat="policy" data-tags="AI,망분리,금융정책">
         <div class="card-top">
           <div class="badges">
-            <span class="cat capital">자본시장·STO</span>
-            <span class="src">금융위 · 예탁결제원 · 11.02</span>
+            <span class="cat policy">금융정책·규제</span>
+            <span class="src">금융위 · 연합뉴스 · 12.01</span>
           </div>
           <button class="bm" type="button" aria-pressed="false" aria-label="포켓에 담기" data-bm>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pk-body" d="M3.8 8.6Q7.9 11.3 12 11.3T20.2 8.6V15c0 3.4-2.6 6-6 6H9.8c-3.4 0-6-2.6-6-6V8.6Z"/><path d="M5.6 10.4Q9 12.6 12 12.6T18.4 10.4"/></svg>
           </button>
         </div>
-        <h2>주식 결제, 2028년부터 하루 빨라진다</h2>
+        <h2>AI에 매년 10조원…금융권 ‘망분리’도 푼다</h2>
+        <p class="say"><span class="let">한 줄</span>AI 산업에 해마다 10조원 넘는 자금을 대고, 금융사가 외부 AI 서비스를 쓰기 어렵게 만든 보안 규칙(망분리)도 <b>보안이 검증된 곳부터 풀겠다</b>는 발표예요.</p>
         <p class="ctx-label">핵심 맥락</p>
         <ul class="ctx">
-          <li>11월 2일 거래소·예탁결제원 등이 <b>50년 만의 결제체계 개편안</b>을 냈다. 이틀 뒤 받던 매도대금을 다음 날(T+1) 받게 된다.</li>
-          <li>2027년 10월 인프라 개편 → 2028년 1분기 금융사 준비 → 최소 6개월 통합테스트. 2028년 중 전환이 목표이고 최종 시점은 미정이다.</li>
+          <li>12월 1일 금융위원회가 <b>「민관합동 금융권 AX 추진방안」</b>을 내놨다. 국민성장펀드(정부 재원으로 만든 투자 재원)로 피지컬 AI·소버린 AI·AI 데이터센터·AI 보안·전력·용수 5개 분야에 내년 <b>10조원 이상</b>을 투입한다. 올해는 11월까지 8조원 넘게 집행했다.</li>
+          <li>망분리(회사 내부망과 인터넷을 물리적으로 끊어두는 규제)는 예외를 넓히고, <b>보안 역량이 검증된 금융사는 해제</b>까지 추진한다. 같은 날 금융결제원과 금융업계는 AI 에이전트 결제 공동추진 MOU도 맺었다.</li>
+          <li>집행 사례도 구체적이다. AI 반도체 리벨리온 6,400억원, 퓨리오사AI 8,000억원, 업스테이지 5,600억원 지분투자와 네이버 ‘각 세종’·고양·새만금 AI 데이터센터 사업 참여가 이어졌다.</li>
         </ul>
         <div class="card-foot">
+          <div class="card-meta">
+            <div class="card-tags">
+              <button class="tag" type="button" data-tag="AI">#AI</button>
+              <button class="tag" type="button" data-tag="망분리">#망분리</button>
+              <button class="tag" type="button" data-tag="금융정책">#금융정책</button>
+            </div>
+            <a class="src-link" href="https://www.fsc.go.kr/no010101/88286" target="_blank" rel="noopener noreferrer">원문 보기 (금융위) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+          </div>
           <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-1" data-toggle>
             <span class="t-left">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.4 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg>
@@ -699,20 +857,20 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
                   1분 답변 포인트
                 </p>
-                <p>결제주기 단축의 핵심은 결제 리스크 노출 기간과 증거금 부담을 줄이고, 투자자 자금 회전을 높이는 데 있습니다. 다만 이틀에 걸쳐 처리하던 10단계 이상의 결제업무를 하루로 압축해야 해서, 국내외 600여 개 기관이 야간 업무와 전산을 함께 바꿔야 합니다. 외국인은 시차와 새벽 시간대 환전 부담이 커지기 때문에, 당국이 “속도보다 준비도”를 강조한 것도 이 때문입니다.</p>
+                <p>핵심은 규제를 없애는 게 아니라 <b>규율의 틀을 AI 시대에 맞게 다시 짜는 것</b>입니다. 망분리는 ‘내부망은 안전하다’는 전제 위에 있었는데, AI를 쓰려면 데이터가 밖으로 나가야 하니 ‘아무도 자동으로 믿지 않는다’는 제로트러스트(상시 검증 보안)로 옮겨가는 셈입니다. 자금 지원은 민간이 감당하기 어려운 AI 인프라의 초기 위험을 정책 자금이 나눠 지는 구조이고, 관건은 해제 기준과 사고 시 책임 소재입니다.</p>
               </div>
               <div class="blk">
                 <p class="blk-label">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17.4h.01"/><circle cx="12" cy="12" r="9"/></svg>
                   예상 꼬리질문
                 </p>
-                <p class="q-text">T+1로 바뀌면 개인투자자에게 생기는 위험은 무엇인가요?</p>
-                <p class="hint"><b>답변 힌트</b>매수 대금 납부와 반대매매 시점이 하루 앞당겨지고, 착오매매를 정정할 시간도 함께 줄어든다는 점을 짚으면 좋습니다.</p>
+                <p class="q-text">망분리를 풀어도 보안이 유지된다는 걸 어떻게 설명하시겠어요?</p>
+                <p class="hint"><b>답변 힌트</b>대체통제(접근통제·암호화·이상행위 탐지)와 제로트러스트 전환, CEO·CISO가 지는 내부통제 책임, 단계적 해제와 사후 점검을 함께 말하면 답이 단단해집니다.</p>
               </div>
               <div class="memo">
                 <label for="memo-1">내 한 줄 메모</label>
                 <div class="memo-field">
-                  <input id="memo-1" type="text" maxlength="80" autocomplete="off" placeholder="예) 예탁결제원 인프라 개편이 곧 사업 기회" data-memo>
+                  <input id="memo-1" type="text" maxlength="80" autocomplete="off" placeholder="예) 망분리 해제는 보안 투자 경쟁의 신호" data-memo>
                   <span class="save" data-save>저장됨</span>
                 </div>
               </div>
@@ -721,24 +879,34 @@
         </div>
       </article>
 
-      <!-- ② 망분리 규제 -->
-      <article class="card" data-id="issue-2" data-cat="policy">
+      <!-- ② 11월 수출 -->
+      <article class="card" data-id="issue-2" data-cat="macro" data-tags="수출,반도체,무역수지">
         <div class="card-top">
           <div class="badges">
-            <span class="cat policy">금융정책·규제</span>
-            <span class="src">금융위 · 금감원 · 11.05</span>
+            <span class="cat macro">거시·무역</span>
+            <span class="src">산업통상부 · 연합뉴스 · 12.01</span>
           </div>
           <button class="bm" type="button" aria-pressed="false" aria-label="포켓에 담기" data-bm>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pk-body" d="M3.8 8.6Q7.9 11.3 12 11.3T20.2 8.6V15c0 3.4-2.6 6-6 6H9.8c-3.4 0-6-2.6-6-6V8.6Z"/><path d="M5.6 10.4Q9 12.6 12 12.6T18.4 10.4"/></svg>
           </button>
         </div>
-        <h2>금융권 망분리, ‘전면 해제’ 논의 시작됐다</h2>
+        <h2>11월 수출 1,216억 달러 ‘역대 최대’…절반이 반도체</h2>
+        <p class="say"><span class="let">한 줄</span>지난달 수출이 월 기준 사상 최대인 1,216억 달러를 찍었어요. 늘어난 실적의 절반 이상이 <b>AI용 반도체</b>에서 나왔다는 점이 핵심입니다.</p>
         <p class="ctx-label">핵심 맥락</p>
         <ul class="ctx">
-          <li>금융위가 11월 5일 <b>‘망분리 규제 전면해제 TF’</b>를 이달 가동하기로 했다. 내년 1분기까지 해제 기준과 대체 보안수단을 마련하는 게 목표다.</li>
-          <li>금융권 AI 서비스는 814개(118개사, 3월 기준)로 1년 새 24% 늘었다. 업권별 증가율은 카드사가 39%로 가장 높다.</li>
+          <li>11월 수출은 <b>1,216억4천만 달러</b>로 1년 전보다 100.2% 늘며 월 기준 역대 최대를 새로 썼다. 수입은 730억3천만 달러(+42.4%), 무역수지는 <b>486억1천만 달러 흑자</b>로 3개월 연속 400억 달러를 넘겼다.</li>
+          <li>반도체 수출이 <b>629억8천만 달러(+264.9%)</b>로 전체의 51.8%를 차지했다. HBM(고대역폭 메모리)과 데이터센터용 저장장치 수요가 단가를 끌어올린 결과다.</li>
+          <li>1~11월 누적 수출은 1조518억 달러로 사상 처음 1조 달러를 넘어 세계 4번째가 됐다(11월 19일). 다만 중동 수출은 16.8% 줄고 자동차도 2.8% 감소해 품목별 온도차는 남아 있다.</li>
         </ul>
         <div class="card-foot">
+          <div class="card-meta">
+            <div class="card-tags">
+              <button class="tag" type="button" data-tag="수출">#수출</button>
+              <button class="tag" type="button" data-tag="반도체">#반도체</button>
+              <button class="tag" type="button" data-tag="무역수지">#무역수지</button>
+            </div>
+            <a class="src-link" href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view" target="_blank" rel="noopener noreferrer">원문 보기 (산업통상부) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+          </div>
           <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-2" data-toggle>
             <span class="t-left">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.4 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg>
@@ -755,20 +923,20 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
                   1분 답변 포인트
                 </p>
-                <p>망분리 해제는 보안을 줄이는 게 아니라 보안 방식의 전환입니다. 내부망을 신뢰하던 경계 중심 통제에서 ‘항상 검증한다’는 제로트러스트로 옮기고, AI·보안 역량이 검증된 회사부터 단계적으로 풀겠다는 것입니다. 다만 1차 테스트 참여사로 알려진 은행에서 고객정보 유출 사고가 있었던 만큼, 해제 기준과 사후 책임 체계가 제도 안착의 관건입니다.</p>
+                <p>수출이 두 배로 늘었지만 내용을 보면 <b>반도체 한 축에 크게 기대고 있습니다</b>. 좋은 쪽은 AI 투자가 실제 수출 실적으로 확인된다는 점이고, 부담은 메모리 가격 사이클이 꺾일 때 전체 수출이 같이 흔들린다는 점입니다. 무역수지 흑자는 달러 공급을 늘려 원화 가치를 떠받치는 요인이지만, 이날 환율이 오른 것처럼 단기 방향은 자본 유출입과 결제 수요가 더 크게 좌우합니다.</p>
               </div>
               <div class="blk">
                 <p class="blk-label">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17.4h.01"/><circle cx="12" cy="12" r="9"/></svg>
                   예상 꼬리질문
                 </p>
-                <p class="q-text">망분리를 풀어도 보안이 유지된다는 근거는 무엇인가요?</p>
-                <p class="hint"><b>답변 힌트</b>외부접점·인증·접근통제 같은 대체통제와, CEO·이사회·CISO가 지는 내부통제 책임을 함께 말하면 설득력이 생깁니다.</p>
+                <p class="q-text">수출이 이렇게 좋은데 왜 환율은 떨어지지 않았나요?</p>
+                <p class="hint"><b>답변 힌트</b>월초로 넘어오며 수출업체의 달러 매도(네고)가 줄었고, 전일 급락에 따른 저가 결제 수요가 들어왔다고 설명하면 수급 요인으로 정리됩니다.</p>
               </div>
               <div class="memo">
                 <label for="memo-2">내 한 줄 메모</label>
                 <div class="memo-field">
-                  <input id="memo-2" type="text" maxlength="80" autocomplete="off" placeholder="예) 규제 완화는 결국 금융사 보안 투자 경쟁" data-memo>
+                  <input id="memo-2" type="text" maxlength="80" autocomplete="off" placeholder="예) 반도체 비중 51.8% = 쏠림 리스크도 절반" data-memo>
                   <span class="save" data-save>저장됨</span>
                 </div>
               </div>
@@ -777,24 +945,34 @@
         </div>
       </article>
 
-      <!-- ③ 토큰증권 -->
-      <article class="card" data-id="issue-3" data-cat="capital">
+      <!-- ③ 코스피 -->
+      <article class="card" data-id="issue-3" data-cat="capital" data-tags="코스피,외국인,반도체">
         <div class="card-top">
           <div class="badges">
-            <span class="cat capital">자본시장·STO</span>
-            <span class="src">금융위 · 연합뉴스 · 11.29</span>
+            <span class="cat capital">자본시장·증시</span>
+            <span class="src">한국거래소 · 조선비즈 · 12.01</span>
           </div>
           <button class="bm" type="button" aria-pressed="false" aria-label="포켓에 담기" data-bm>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pk-body" d="M3.8 8.6Q7.9 11.3 12 11.3T20.2 8.6V15c0 3.4-2.6 6-6 6H9.8c-3.4 0-6-2.6-6-6V8.6Z"/><path d="M5.6 10.4Q9 12.6 12 12.6T18.4 10.4"/></svg>
           </button>
         </div>
-        <h2>토큰증권 2월 4일 시행, 증권사는 ‘채권’부터</h2>
+        <h2>코스피 5,284선…외국인 1조원 ‘사자’에 4거래일째 상승</h2>
+        <p class="say"><span class="let">한 줄</span>외국인이 하루 1조원 넘게 국내 주식을 사들이면서 코스피가 나흘 연속 올랐어요. 반면 코스닥은 소폭 내리며 <b>두 시장의 방향이 갈렸습니다</b>.</p>
         <p class="ctx-label">핵심 맥락</p>
         <ul class="ctx">
-          <li>전자증권법·자본시장법 개정안이 <b>2027년 2월 4일 시행</b>된다. 기관용 사모 MMF·사모사채, 비상장주식부터 토큰화가 허용된다.</li>
-          <li>미래에셋증권은 시행일에 맞춰 사모회사채 토큰 발행을 추진한다. 10대 증권사 중 상용화 단계는 아직 1곳뿐이다.</li>
+          <li>코스피는 63.41포인트(1.21%) 오른 <b>5,284.58</b>에 마감했다. 외국인이 1조966억원어치를 순매수했고, 개인(-1조1,904억원)과 기관(-7,588억원)이 내놓은 물량을 받아냈다.</li>
+          <li>코스닥은 4.83포인트(0.66%) 내린 <b>731.72</b>. 외국인은 코스닥에서도 1,100억원대 순매수했지만 개인·기관 매도가 더 컸다.</li>
+          <li>11월 반도체 수출 최대치, 모건스탠리의 반도체 저가매수 권고, 미국 AI주 반등이 겹쳤다. 다만 3거래일 만에 지수가 13% 오른 만큼 단기 과열을 경계하는 목소리도 나온다.</li>
         </ul>
         <div class="card-foot">
+          <div class="card-meta">
+            <div class="card-tags">
+              <button class="tag" type="button" data-tag="코스피">#코스피</button>
+              <button class="tag" type="button" data-tag="외국인">#외국인</button>
+              <button class="tag" type="button" data-tag="반도체">#반도체</button>
+            </div>
+            <a class="src-link" href="https://www.chosun.com/economy/stock-finance/2026/12/01/GU2WKY3DMJSTKNRTMRRTKY3BGM/" target="_blank" rel="noopener noreferrer">원문 보기 (조선비즈) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+          </div>
           <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-3" data-toggle>
             <span class="t-left">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.4 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg>
@@ -811,20 +989,20 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
                   1분 답변 포인트
                 </p>
-                <p>토큰증권은 증권의 법적 성격은 그대로 두고, 권리를 기록·관리하는 방식을 분산원장으로 바꾸는 것입니다. 제도화의 의미는 발행·유통·계좌관리라는 새 수익원이 열린다는 데 있고, 초기 승부처는 블록체인 기술보다 우량 기초자산 확보와 유통 유동성입니다. 온체인 결제 일정이 아직 없어 ‘반쪽 출발’이라는 우려도 함께 봐야 합니다.</p>
+                <p>외국인 순매수는 달러를 원화로 바꿔 주식을 사는 행위라 <b>수급과 환율이 같이 움직입니다</b>. 지수 상승의 질을 볼 때는 누가 샀는지(외국인·연기금), 무엇이 올랐는지(반도체·전력기기), 얼마나 빨리 올랐는지를 함께 봐야 합니다. 사흘 만에 13% 오른 뒤에는 실적 확인 전까지 변동성이 커질 수 있다는 점도 같이 짚어 두면 좋습니다.</p>
               </div>
               <div class="blk">
                 <p class="blk-label">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17.4h.01"/><circle cx="12" cy="12" r="9"/></svg>
                   예상 꼬리질문
                 </p>
-                <p class="q-text">토큰증권과 조각투자는 어떻게 다른가요?</p>
-                <p class="hint"><b>답변 힌트</b>조각투자는 실물자산을 쪼개 파는 한 갈래이고, 토큰증권은 주식·채권·펀드까지 포함해 분산원장에 기록하는 상위 개념이라고 정리하면 좋습니다.</p>
+                <p class="q-text">외국인이 사면 지수는 왜 오르나요?</p>
+                <p class="hint"><b>답변 힌트</b>시가총액 비중이 큰 반도체·대형주에 매수세가 몰리기 때문이라고 설명하고, 반대로 외국인이 팔 때는 환율 상승과 겹쳐 낙폭이 커질 수 있다는 점까지 말하면 좋습니다.</p>
               </div>
               <div class="memo">
                 <label for="memo-3">내 한 줄 메모</label>
                 <div class="memo-field">
-                  <input id="memo-3" type="text" maxlength="80" autocomplete="off" placeholder="예) 초기엔 발행 인프라, 이후엔 유통에서 승부" data-memo>
+                  <input id="memo-3" type="text" maxlength="80" autocomplete="off" placeholder="예) 지수보다 수급 주체와 업종을 먼저 본다" data-memo>
                   <span class="save" data-save>저장됨</span>
                 </div>
               </div>
@@ -833,24 +1011,34 @@
         </div>
       </article>
 
-      <!-- ④ 기준금리 -->
-      <article class="card" data-id="issue-4" data-cat="macro">
+      <!-- ④ 가상자산 -->
+      <article class="card" data-id="issue-4" data-cat="policy" data-tags="가상자산,특금법,FIU">
         <div class="card-top">
           <div class="badges">
-            <span class="cat macro">거시·금리</span>
-            <span class="src">한국은행 · 11.26</span>
+            <span class="cat policy">디지털자산·규제</span>
+            <span class="src">금융위 · FIU · 12.01</span>
           </div>
           <button class="bm" type="button" aria-pressed="false" aria-label="포켓에 담기" data-bm>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pk-body" d="M3.8 8.6Q7.9 11.3 12 11.3T20.2 8.6V15c0 3.4-2.6 6-6 6H9.8c-3.4 0-6-2.6-6-6V8.6Z"/><path d="M5.6 10.4Q9 12.6 12 12.6T18.4 10.4"/></svg>
           </button>
         </div>
-        <h2>기준금리 3.25% 인상, 채권시장은 ‘매파’에 반응</h2>
+        <h2>메신저·추천링크로 번지는 가상자산 영업, FIU가 기준 만든다</h2>
+        <p class="say"><span class="let">한 줄</span>텔레그램·유튜브 같은 일상 공간에서 가상자산을 사고팔게 해주는 서비스가 늘었는데, 신고 없이 영업하는 곳이 많아 <b>어디까지 신고 대상인지</b> 당국이 기준을 정리하기 시작했어요.</p>
         <p class="ctx-label">핵심 맥락</p>
         <ul class="ctx">
-          <li>11월 26일 금통위가 기준금리를 3.00%에서 <b>3.25%</b>로 올렸다. 내년 성장률 전망은 2.9%→4.1%로 뛰었고, 점도표는 추가 인상을 시사했다.</li>
-          <li>국고채 3년 3.622%, 10년 3.790%로 마감. 3~10년 금리차가 16.8bp로 2025년 3월 이후 가장 좁아졌다.</li>
+          <li>금융정보분석원(FIU)은 12월 1일 전문가 간담회를 열고 메신저 미니앱 거래, 가상자산으로 상품권을 사서 현금화하는 플랫폼, 추천 링크로 수수료를 나누는 ‘레퍼럴’ 영업의 신고 의무를 점검했다.</li>
+          <li>12월 현재 <b>미신고 사업자 47개사</b>가 수사기관에 통보됐고, 이 중 웹사이트를 운영 중인 29개사는 국내 접속이 차단됐다. 미신고 영업은 5년 이하 징역 또는 5천만원 이하 벌금이다.</li>
+          <li>판단 기준은 약관 문구가 아니라 실질이다. 수수료 수취, 개인키 통제, 이용자 모집 관여 정도로 따지며, 추천인도 관여 정도에 따라 공범 책임을 질 수 있다고 짚었다.</li>
         </ul>
         <div class="card-foot">
+          <div class="card-meta">
+            <div class="card-tags">
+              <button class="tag" type="button" data-tag="가상자산">#가상자산</button>
+              <button class="tag" type="button" data-tag="특금법">#특금법</button>
+              <button class="tag" type="button" data-tag="FIU">#FIU</button>
+            </div>
+            <a class="src-link" href="https://www.fsc.go.kr/no010101/88280" target="_blank" rel="noopener noreferrer">원문 보기 (금융위) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+          </div>
           <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-4" data-toggle>
             <span class="t-left">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.4 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg>
@@ -867,20 +1055,86 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
                   1분 답변 포인트
                 </p>
-                <p>이번 인상은 경기 둔화가 아니라 성장과 물가가 예상보다 강해진 데 따른 것입니다(찬성 5·동결 2). 성장률 전망과 점도표를 함께 올린 것은 인상 사이클 종료가 아니라 ‘속도 조절’이라는 신호로 읽힙니다. 채권은 약세, 주식은 할인율 부담과 AI 투자 우려가 겹쳐 조정을 받았고, 커브 플래트닝은 긴축 장기화 우려가 단기물에 먼저 반영된 결과로 볼 수 있습니다.</p>
+                <p>신고제는 자금세탁방지를 위한 최소 장치입니다. 제도가 겨냥하는 지점은 ‘거래소’라는 간판이 아니라 <b>실제로 누가 고객확인(KYC)과 자금 추적을 할 수 있느냐</b>입니다. 유통 구조가 메신저·추천 링크로 옮겨가면 규제의 경계도 서비스 실질을 따라가야 한다는 것이 이번 논의의 요지입니다.</p>
               </div>
               <div class="blk">
                 <p class="blk-label">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17.4h.01"/><circle cx="12" cy="12" r="9"/></svg>
                   예상 꼬리질문
                 </p>
-                <p class="q-text">금리 인상이 증권사 실적에는 어떻게 작용하나요?</p>
-                <p class="hint"><b>답변 힌트</b>보유 채권 평가손익, 거래대금, 예탁금 이자비용처럼 채널을 나눠서 말하면 답이 구체적으로 들립니다.</p>
+                <p class="q-text">이용자 입장에서 신고된 사업자와 아닌 곳을 어떻게 구분하나요?</p>
+                <p class="hint"><b>답변 힌트</b>FIU가 공개하는 신고 사업자 명단, 원화 입출금 계좌의 실명 확인, 가입 시 고객확인 절차를 요구하는지 여부를 확인하라고 안내하면 실제 이용자에게 도움이 됩니다.</p>
               </div>
               <div class="memo">
                 <label for="memo-4">내 한 줄 메모</label>
                 <div class="memo-field">
-                  <input id="memo-4" type="text" maxlength="80" autocomplete="off" placeholder="예) 커브 플래트닝이면 단기물 매력은 줄어드는 중" data-memo>
+                  <input id="memo-4" type="text" maxlength="80" autocomplete="off" placeholder="예) 규제는 간판이 아니라 실질을 본다" data-memo>
+                  <span class="save" data-save>저장됨</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ⑤ 합병 공정성 -->
+      <article class="card" data-id="issue-5" data-cat="capital" data-tags="합병,주주보호,자본시장법">
+        <div class="card-top">
+          <div class="badges">
+            <span class="cat capital">자본시장·공시</span>
+            <span class="src">금융위 · 12.01</span>
+          </div>
+          <button class="bm" type="button" aria-pressed="false" aria-label="포켓에 담기" data-bm>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pk-body" d="M3.8 8.6Q7.9 11.3 12 11.3T20.2 8.6V15c0 3.4-2.6 6-6 6H9.8c-3.4 0-6-2.6-6-6V8.6Z"/><path d="M5.6 10.4Q9 12.6 12 12.6T18.4 10.4"/></svg>
+          </button>
+        </div>
+        <h2>합병가액, 이제 ‘주가 평균’ 대신 ‘공정가액’…12월 9일 시행</h2>
+        <p class="say"><span class="let">한 줄</span>회사를 합칠 때 주식을 얼마로 칠지 정하는 방식이 바뀝니다. 최근 주가를 기계적으로 평균 내던 규칙이 없어지고, <b>외부 전문가 평가를 반드시 받아야</b> 합니다.</p>
+        <p class="ctx-label">핵심 맥락</p>
+        <ul class="ctx">
+          <li>자본시장법 시행령 개정안이 12월 1일 국무회의를 통과했다. 9월 8일 공포된 개정 자본시장법과 함께 <b>12월 9일 시행</b>된다.</li>
+          <li>합병가액과 주식매수청구권(합병에 반대하는 주주가 회사에 주식을 사달라고 요구할 수 있는 권리) 가격을 시가·자산가치·수익가치를 종합한 공정가액으로 산정하고, 외부평가기관의 평가와 이사회 의견서 공시를 의무화했다.</li>
+          <li>계열사 간 합병에서는 특수관계인과 상대 법인 사이의 출자·채무보증·임원 겸직까지 공시한다. 금융위는 한 달간 법령해석 자문단을 운영한다.</li>
+        </ul>
+        <div class="card-foot">
+          <div class="card-meta">
+            <div class="card-tags">
+              <button class="tag" type="button" data-tag="합병">#합병</button>
+              <button class="tag" type="button" data-tag="주주보호">#주주보호</button>
+              <button class="tag" type="button" data-tag="자본시장법">#자본시장법</button>
+            </div>
+            <a class="src-link" href="https://www.fsc.go.kr/no010101/88283" target="_blank" rel="noopener noreferrer">원문 보기 (금융위) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a>
+          </div>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="panel-5" data-toggle>
+            <span class="t-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M18.4 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg>
+              <span data-toggle-text>면접·공부 포인트 보기</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="panel" id="panel-5">
+          <div class="panel-in">
+            <div class="panel-body">
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg>
+                  1분 답변 포인트
+                </p>
+                <p>그동안 합병가액은 최근 한 달 주가 평균에 10% 안팎의 할인·할증을 허용하는 방식이라, 자산가치가 주가보다 훨씬 높은 회사가 불리한 가격에 합병된다는 지적이 있었습니다. 이번 개정은 가격 산정의 재량을 넓히는 대신 <b>절차와 공시로 견제</b>하겠다는 설계입니다. 소수주주 보호와 M&amp;A 자문 수요에 동시에 영향을 줍니다.</p>
+              </div>
+              <div class="blk">
+                <p class="blk-label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.7v.4"/><path d="M12 17.4h.01"/><circle cx="12" cy="12" r="9"/></svg>
+                  예상 꼬리질문
+                </p>
+                <p class="q-text">공정가액으로 바꾸면 주주에게 항상 유리한가요?</p>
+                <p class="hint"><b>답변 힌트</b>자산가치가 높은 회사에는 유리하지만 수익가치가 낮게 평가되면 불리할 수도 있어, 결국 외부평가의 독립성과 이의제기 절차가 핵심이라고 답하면 됩니다.</p>
+              </div>
+              <div class="memo">
+                <label for="memo-5">내 한 줄 메모</label>
+                <div class="memo-field">
+                  <input id="memo-5" type="text" maxlength="80" autocomplete="off" placeholder="예) 가격 재량 ↑, 대신 공시로 견제" data-memo>
                   <span class="save" data-save>저장됨</span>
                 </div>
               </div>
@@ -899,10 +1153,54 @@
       <p id="emptyBody">카드 오른쪽 주머니를 눌러 담아두면<br>여기에서 한 번에 다시 볼 수 있어요.</p>
     </div>
 
+    <div class="sec-head">
+      <h3>오늘의 금융 용어</h3>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+
+    <section class="word" aria-label="오늘의 금융 용어">
+      <span class="word-kicker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6h9.4A2.6 2.6 0 0 1 16 8.2v10.2H6.6A2.6 2.6 0 0 1 4 15.8z"/><path d="M16 8.2h4v10.2h-4"/><path d="M7 9.4h5.4M7 12.4h5.4"/></svg>
+        오늘 지표와 이어지는 말
+      </span>
+      <h4>국고채 3년물</h4>
+      <p class="en">Korea Treasury Bond · 3-year</p>
+      <p>나라가 돈을 빌리면서 발행하는 <b>만기 3년짜리 채권</b>, 그리고 그 채권이 시장에서 거래되며 형성되는 <b>이자율</b>입니다. 나라가 갚지 못할 위험이 가장 낮게 평가되는 빌리기라서, 이 금리는 회사채나 대출 금리를 정할 때 기준점 역할을 합니다. 오늘 국고채 3년물은 <b>연 3.693%</b>로 전날보다 1.9bp(0.019%포인트) 올랐습니다.</p>
+      <p>금리와 채권 가격은 반대로 움직입니다. 금리가 오르면 예전에 낮은 이자로 발행된 채권은 매력이 떨어져 가격이 내려가고, 들고 있던 쪽은 평가손실을 봅니다. 그래서 “채권 금리가 올랐다”는 뉴스는 은행·보험사에는 “보유 채권 값이 떨어졌다”는 뜻이기도 합니다.</p>
+      <div class="ex"><b>실생활에서는</b>주택담보대출·전세대출 금리와 예금 금리가 국고채 금리와 같은 방향으로 움직이는 경우가 많습니다. 국고채 금리가 오르면 대출 이자 부담도 커지는 쪽으로 작용합니다.</div>
+    </section>
+
+    <div class="sec-head">
+      <h3>10초 O·X 퀴즈</h3>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+
+    <section class="quiz" aria-label="오늘의 이슈 10초 O·X 퀴즈">
+      <div class="quiz-head"><h4>오늘 기사, 제대로 읽었나요?</h4><span>2문제</span></div>
+
+      <div class="quiz-q" data-quiz="q1" data-answer="X" data-why="코스피는 1.21% 올랐지만 코스닥은 0.66% 내렸습니다. 외국인 매수세가 반도체·대형주에 집중되면서 두 시장의 방향이 갈렸습니다.">
+        <p><span class="num">Q1</span>오늘 코스피와 코스닥은 나란히 올랐다.</p>
+        <div class="ox">
+          <button class="ox-btn" type="button" data-ox="O">O</button>
+          <button class="ox-btn" type="button" data-ox="X">X</button>
+        </div>
+        <div class="fb" data-fb role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q" data-quiz="q2" data-answer="O" data-why="11월 수출은 1,216억4천만 달러로 월 기준 역대 최대였고, 반도체가 629억8천만 달러로 전체의 51.8%를 차지했습니다. 늘어난 실적의 절반 이상이 반도체에서 나온 셈입니다.">
+        <p><span class="num">Q2</span>11월 수출은 월 기준 역대 최대였고, 그 절반 이상이 반도체였다.</p>
+        <div class="ox">
+          <button class="ox-btn" type="button" data-ox="O">O</button>
+          <button class="ox-btn" type="button" data-ox="X">X</button>
+        </div>
+        <div class="fb" data-fb role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
     <p class="foot">
       <span class="rule"></span>
       <strong>머니포켓 · moneypocket</strong> — 오늘의 금융시장 동향을 하루 5분, 주머니에 쏙 (프로토타입)<br>
-      수록 내용은 2026.11.02~11.29 보도자료·기사 기준이며, 투자 권유가 아닙니다.<br>
+      수록 내용은 2026.12.01 보도자료·기사, 지표는 12.01 15:30 장 마감 기준이며 투자 권유가 아닙니다.<br>
       로그인 전에는 스크랩과 메모가 이 브라우저에만 저장됩니다.
     </p>
   </main>
@@ -1030,7 +1328,7 @@
   var loadToken = 0;
   var authBusy  = false;
 
-  var state = { tab: 'today', cat: 'all' };
+  var state = { tab: 'today', cat: 'all', tag: 'all' };
 
   var cards      = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var tabs       = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
@@ -1072,6 +1370,10 @@
   }
 
   /* ── 필터 적용 ────────────────────────── */
+  function tagsOf(card) {
+    return (card.dataset.tags || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+  }
+
   function applyFilter() {
     var visible = 0;
 
@@ -1079,7 +1381,8 @@
       var id = card.dataset.id;
       var inTab = state.tab === 'today' || scrapSet.has(id);
       var inCat = state.cat === 'all' || card.dataset.cat === state.cat;
-      var show  = inTab && inCat;
+      var inTag = state.tag === 'all' || tagsOf(card).indexOf(state.tag) > -1;
+      var show  = inTab && inCat && inTag;
       card.hidden = !show;
       if (show) visible++;
     });
@@ -1090,6 +1393,9 @@
       if (state.tab === 'pocket' && scrapSet.size === 0) {
         emptyTitle.textContent = '포켓이 아직 비어 있어요';
         emptyBody.innerHTML = '카드 오른쪽 주머니를 눌러 담아두면<br>여기에서 한 번에 다시 볼 수 있어요.';
+      } else if (state.tag !== 'all') {
+        emptyTitle.textContent = '#' + state.tag + ' 이슈가 없어요';
+        emptyBody.innerHTML = '다른 키워드를 누르거나<br>‘전체’를 눌러 모두 볼 수 있어요.';
       } else if (state.tab === 'pocket') {
         emptyTitle.textContent = '이 카테고리에는 담긴 이슈가 없어요';
         emptyBody.innerHTML = '다른 카테고리를 골라보거나, 오늘의 이슈에서<br>마음에 드는 카드를 포켓에 담아보세요.';
@@ -1129,6 +1435,56 @@
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       applyFilter();
+    });
+  });
+
+  /* ── 키워드 태그 ──────────────────────── */
+  var tagChips = Array.prototype.slice.call(document.querySelectorAll('[data-tag-filter]'));
+  var cardTags = Array.prototype.slice.call(document.querySelectorAll('.tag[data-tag]'));
+
+  function syncTagUI() {
+    tagChips.forEach(function (chip) {
+      var on = chip.dataset.tagFilter === state.tag;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    cardTags.forEach(function (t) {
+      t.classList.toggle('is-active', t.dataset.tag === state.tag);
+    });
+  }
+
+  function setTag(next) {
+    state.tag = (next === state.tag) ? 'all' : next;
+    syncTagUI();
+    applyFilter();
+  }
+
+  tagChips.concat(cardTags).forEach(function (el) {
+    el.addEventListener('click', function () {
+      setTag(el.dataset.tagFilter || el.dataset.tag);
+    });
+  });
+
+  /* ── O·X 퀴즈 ─────────────────────────── */
+  Array.prototype.slice.call(document.querySelectorAll('[data-quiz]')).forEach(function (box) {
+    var answer = box.dataset.answer;
+    var why    = box.dataset.why || '';
+    var fb     = box.querySelector('[data-fb]');
+    var btns   = Array.prototype.slice.call(box.querySelectorAll('[data-ox]'));
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        var ok = btn.dataset.ox === answer;
+        btns.forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.ox === answer) b.dataset.state = 'right';
+          else if (b === btn) b.dataset.state = 'wrong';
+        });
+        if (!fb) return;
+        fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = '<b>' + (ok ? '정답이에요' : '아쉬워요 · 정답은 ' + answer) + '</b>' + why;
+      });
     });
   });
 
