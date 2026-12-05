@@ -835,7 +835,7 @@
     <div id="issueList">
 
       <!-- 1 코스피 급락·매도 사이드카 -->
-      <article class="card" data-id="issue-1" data-cat="capital" data-tags="코스피,반도체,AI,사이드카">
+      <article class="card" data-id="2026-12-05-issue-1" data-cat="capital" data-tags="코스피,반도체,AI,사이드카">
         <div class="card-top">
           <div class="badges">
             <span class="cat capital">자본시장·증시</span>
@@ -902,7 +902,7 @@
         </div>
       </article>
       <!-- 2 AI 암호 위협·비트코인 급락 -->
-      <article class="card" data-id="issue-2" data-cat="policy" data-tags="가상자산,비트코인,양자내성암호">
+      <article class="card" data-id="2026-12-05-issue-2" data-cat="policy" data-tags="가상자산,비트코인,양자내성암호">
         <div class="card-top">
           <div class="badges">
             <span class="cat policy">디지털자산·보안</span>
@@ -968,7 +968,7 @@
         </div>
       </article>
       <!-- 3 OECD 내년 성장률 3.1% -->
-      <article class="card" data-id="issue-3" data-cat="macro" data-tags="OECD,성장률,잠재성장률">
+      <article class="card" data-id="2026-12-05-issue-3" data-cat="macro" data-tags="OECD,성장률,잠재성장률">
         <div class="card-top">
           <div class="badges">
             <span class="cat macro">거시·경제전망</span>
@@ -1034,7 +1034,7 @@
         </div>
       </article>
       <!-- 4 미국 11월 고용 충격 -->
-      <article class="card" data-id="issue-4" data-cat="macro" data-tags="미국고용,FOMC,금리">
+      <article class="card" data-id="2026-12-05-issue-4" data-cat="macro" data-tags="미국고용,FOMC,금리">
         <div class="card-top">
           <div class="badges">
             <span class="cat macro">거시·통화정책</span>
@@ -1100,7 +1100,7 @@
         </div>
       </article>
       <!-- 5 5차 국가철도망 103.6조 -->
-      <article class="card" data-id="issue-5" data-cat="policy" data-tags="철도망,GTX,재정">
+      <article class="card" data-id="2026-12-05-issue-5" data-cat="policy" data-tags="철도망,GTX,재정">
         <div class="card-top">
           <div class="badges">
             <span class="cat policy">정책·재정</span>
@@ -1432,6 +1432,14 @@
     return (card.dataset.tags || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
   }
 
+  /* 포켓 카운트: 이 페이지에 실제로 있는 카드만 센다.
+     (날짜별 ID로 바뀐 뒤 이전 날짜 스크랩이 배지 숫자에 섞이지 않게) */
+  function pocketCount() {
+    var n = 0;
+    cards.forEach(function (card) { if (scrapSet.has(card.dataset.id)) n++; });
+    return n;
+  }
+
   function applyFilter() {
     var visible = 0;
 
@@ -1445,10 +1453,11 @@
       if (show) visible++;
     });
 
-    if (scrapCount) scrapCount.textContent = String(scrapSet.size);
+    var inPocket = pocketCount();
+    if (scrapCount) scrapCount.textContent = String(inPocket);
 
     if (visible === 0 && emptyBox) {
-      if (state.tab === 'pocket' && scrapSet.size === 0) {
+      if (state.tab === 'pocket' && inPocket === 0) {
         emptyTitle.textContent = '포켓이 아직 비어 있어요';
         emptyBody.innerHTML = '카드 오른쪽 주머니를 눌러 담아두면<br>여기에서 한 번에 다시 볼 수 있어요.';
       } else if (state.tag !== 'all') {
